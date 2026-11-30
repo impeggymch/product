@@ -16,7 +16,7 @@
   position:absolute;
   z-index:0;
 }
-#u1905_div {
+#u1912_div {
   border-width:0px;
   position:absolute;
   left:0px;
@@ -35,7 +35,7 @@
   font-style:normal;
   font-size:24px;
 }
-#u1905 {
+#u1912 {
   border-width:0px;
   position:absolute;
   left:59px;
@@ -48,19 +48,19 @@
   font-style:normal;
   font-size:24px;
 }
-#u1905 .text {
+#u1912 .text {
   position:absolute;
   align-self:flex-start;
   padding:0px 0px 0px 0px;
   box-sizing:border-box;
   width:100%;
 }
-#u1905_text {
+#u1912_text {
   border-width:0px;
   white-space:nowrap;
   text-transform:none;
 }
-#u1906 {
+#u1913 {
   border-width:0px;
   position:absolute;
   left:59px;
@@ -68,259 +68,26 @@
   width:871px;
   height:270px;
 }
-#u1907_img {
-  border-width:0px;
-  position:absolute;
-  left:0px;
-  top:0px;
-  width:142px;
-  height:30px;
-}
-#u1907 {
-  border-width:0px;
-  position:absolute;
-  left:0px;
-  top:0px;
-  width:142px;
-  height:30px;
-  display:flex;
-  font-family:'PingFangTC-Semibold', 'PingFang TC Semibold', 'PingFang TC', sans-serif;
-  font-weight:650;
-  font-style:normal;
-  color:#FFFFFF;
-  text-align:left;
-}
-#u1907 .text {
-  position:absolute;
-  align-self:center;
-  padding:2px 5px 2px 5px;
-  box-sizing:border-box;
-  width:100%;
-}
-#u1907_text {
-  border-width:0px;
-  word-wrap:break-word;
-  text-transform:none;
-}
-#u1908_img {
-  border-width:0px;
-  position:absolute;
-  left:0px;
-  top:0px;
-  width:196px;
-  height:30px;
-}
-#u1908 {
-  border-width:0px;
-  position:absolute;
-  left:142px;
-  top:0px;
-  width:196px;
-  height:30px;
-  display:flex;
-  font-family:'PingFangTC-Semibold', 'PingFang TC Semibold', 'PingFang TC', sans-serif;
-  font-weight:650;
-  font-style:normal;
-  color:#FFFFFF;
-  text-align:left;
-}
-#u1908 .text {
-  position:absolute;
-  align-self:center;
-  padding:2px 5px 2px 5px;
-  box-sizing:border-box;
-  width:100%;
-}
-#u1908_text {
-  border-width:0px;
-  word-wrap:break-word;
-  text-transform:none;
-}
-#u1909_img {
-  border-width:0px;
-  position:absolute;
-  left:0px;
-  top:0px;
-  width:533px;
-  height:30px;
-}
-#u1909 {
-  border-width:0px;
-  position:absolute;
-  left:338px;
-  top:0px;
-  width:533px;
-  height:30px;
-  display:flex;
-  font-family:'PingFangTC-Semibold', 'PingFang TC Semibold', 'PingFang TC', sans-serif;
-  font-weight:650;
-  font-style:normal;
-  color:#FFFFFF;
-  text-align:left;
-}
-#u1909 .text {
-  position:absolute;
-  align-self:center;
-  padding:2px 5px 2px 5px;
-  box-sizing:border-box;
-  width:100%;
-}
-#u1909_text {
-  border-width:0px;
-  word-wrap:break-word;
-  text-transform:none;
-}
-#u1910_img {
-  border-width:0px;
-  position:absolute;
-  left:0px;
-  top:0px;
-  width:142px;
-  height:112px;
-}
-#u1910 {
-  border-width:0px;
-  position:absolute;
-  left:0px;
-  top:30px;
-  width:142px;
-  height:112px;
-  display:flex;
-  font-family:'PingFangTC-Regular', 'PingFang TC', sans-serif;
-  font-weight:400;
-  font-style:normal;
-  text-align:left;
-}
-#u1910 .text {
-  position:absolute;
-  align-self:center;
-  padding:2px 5px 2px 5px;
-  box-sizing:border-box;
-  width:100%;
-}
-#u1910_text {
-  border-width:0px;
-  word-wrap:break-word;
-  text-transform:none;
-}
-#u1911_img {
-  border-width:0px;
-  position:absolute;
-  left:0px;
-  top:0px;
-  width:196px;
-  height:112px;
-}
-#u1911 {
-  border-width:0px;
-  position:absolute;
-  left:142px;
-  top:30px;
-  width:196px;
-  height:112px;
-  display:flex;
-  font-family:'PingFangTC-Regular', 'PingFang TC', sans-serif;
-  font-weight:400;
-  font-style:normal;
-  text-align:left;
-}
-#u1911 .text {
-  position:absolute;
-  align-self:center;
-  padding:2px 5px 2px 5px;
-  box-sizing:border-box;
-  width:100%;
-}
-#u1911_text {
-  border-width:0px;
-  word-wrap:break-word;
-  text-transform:none;
-}
-#u1912_img {
-  border-width:0px;
-  position:absolute;
-  left:0px;
-  top:0px;
-  width:533px;
-  height:112px;
-}
-#u1912 {
-  border-width:0px;
-  position:absolute;
-  left:338px;
-  top:30px;
-  width:533px;
-  height:112px;
-  display:flex;
-  font-family:'PingFangTC-Regular', 'PingFang TC', sans-serif;
-  font-weight:400;
-  font-style:normal;
-  text-align:left;
-}
-#u1912 .text {
-  position:absolute;
-  align-self:center;
-  padding:2px 5px 2px 5px;
-  box-sizing:border-box;
-  width:100%;
-}
-#u1912_text {
-  border-width:0px;
-  word-wrap:break-word;
-  text-transform:none;
-}
-#u1913_img {
-  border-width:0px;
-  position:absolute;
-  left:0px;
-  top:0px;
-  width:142px;
-  height:58px;
-}
-#u1913 {
-  border-width:0px;
-  position:absolute;
-  left:0px;
-  top:142px;
-  width:142px;
-  height:58px;
-  display:flex;
-  font-family:'PingFangTC-Regular', 'PingFang TC', sans-serif;
-  font-weight:400;
-  font-style:normal;
-  text-align:left;
-}
-#u1913 .text {
-  position:absolute;
-  align-self:center;
-  padding:2px 5px 2px 5px;
-  box-sizing:border-box;
-  width:100%;
-}
-#u1913_text {
-  border-width:0px;
-  word-wrap:break-word;
-  text-transform:none;
-}
 #u1914_img {
   border-width:0px;
   position:absolute;
   left:0px;
   top:0px;
-  width:196px;
-  height:58px;
+  width:142px;
+  height:30px;
 }
 #u1914 {
   border-width:0px;
   position:absolute;
-  left:142px;
-  top:142px;
-  width:196px;
-  height:58px;
+  left:0px;
+  top:0px;
+  width:142px;
+  height:30px;
   display:flex;
-  font-family:'PingFangTC-Regular', 'PingFang TC', sans-serif;
-  font-weight:400;
+  font-family:'PingFangTC-Semibold', 'PingFang TC Semibold', 'PingFang TC', sans-serif;
+  font-weight:650;
   font-style:normal;
+  color:#FFFFFF;
   text-align:left;
 }
 #u1914 .text {
@@ -340,20 +107,21 @@
   position:absolute;
   left:0px;
   top:0px;
-  width:533px;
-  height:58px;
+  width:196px;
+  height:30px;
 }
 #u1915 {
   border-width:0px;
   position:absolute;
-  left:338px;
-  top:142px;
-  width:533px;
-  height:58px;
+  left:142px;
+  top:0px;
+  width:196px;
+  height:30px;
   display:flex;
-  font-family:'PingFangTC-Regular', 'PingFang TC', sans-serif;
-  font-weight:400;
+  font-family:'PingFangTC-Semibold', 'PingFang TC Semibold', 'PingFang TC', sans-serif;
+  font-weight:650;
   font-style:normal;
+  color:#FFFFFF;
   text-align:left;
 }
 #u1915 .text {
@@ -373,20 +141,21 @@
   position:absolute;
   left:0px;
   top:0px;
-  width:142px;
-  height:70px;
+  width:533px;
+  height:30px;
 }
 #u1916 {
   border-width:0px;
   position:absolute;
-  left:0px;
-  top:200px;
-  width:142px;
-  height:70px;
+  left:338px;
+  top:0px;
+  width:533px;
+  height:30px;
   display:flex;
-  font-family:'PingFangTC-Regular', 'PingFang TC', sans-serif;
-  font-weight:400;
+  font-family:'PingFangTC-Semibold', 'PingFang TC Semibold', 'PingFang TC', sans-serif;
+  font-weight:650;
   font-style:normal;
+  color:#FFFFFF;
   text-align:left;
 }
 #u1916 .text {
@@ -406,16 +175,16 @@
   position:absolute;
   left:0px;
   top:0px;
-  width:196px;
-  height:70px;
+  width:142px;
+  height:112px;
 }
 #u1917 {
   border-width:0px;
   position:absolute;
-  left:142px;
-  top:200px;
-  width:196px;
-  height:70px;
+  left:0px;
+  top:30px;
+  width:142px;
+  height:112px;
   display:flex;
   font-family:'PingFangTC-Regular', 'PingFang TC', sans-serif;
   font-weight:400;
@@ -439,17 +208,20 @@
   position:absolute;
   left:0px;
   top:0px;
-  width:533px;
-  height:70px;
+  width:196px;
+  height:112px;
 }
 #u1918 {
   border-width:0px;
   position:absolute;
-  left:338px;
-  top:200px;
-  width:533px;
-  height:70px;
+  left:142px;
+  top:30px;
+  width:196px;
+  height:112px;
   display:flex;
+  font-family:'PingFangTC-Regular', 'PingFang TC', sans-serif;
+  font-weight:400;
+  font-style:normal;
   text-align:left;
 }
 #u1918 .text {
@@ -464,7 +236,235 @@
   word-wrap:break-word;
   text-transform:none;
 }
+#u1919_img {
+  border-width:0px;
+  position:absolute;
+  left:0px;
+  top:0px;
+  width:533px;
+  height:112px;
+}
 #u1919 {
+  border-width:0px;
+  position:absolute;
+  left:338px;
+  top:30px;
+  width:533px;
+  height:112px;
+  display:flex;
+  font-family:'PingFangTC-Regular', 'PingFang TC', sans-serif;
+  font-weight:400;
+  font-style:normal;
+  text-align:left;
+}
+#u1919 .text {
+  position:absolute;
+  align-self:center;
+  padding:2px 5px 2px 5px;
+  box-sizing:border-box;
+  width:100%;
+}
+#u1919_text {
+  border-width:0px;
+  word-wrap:break-word;
+  text-transform:none;
+}
+#u1920_img {
+  border-width:0px;
+  position:absolute;
+  left:0px;
+  top:0px;
+  width:142px;
+  height:58px;
+}
+#u1920 {
+  border-width:0px;
+  position:absolute;
+  left:0px;
+  top:142px;
+  width:142px;
+  height:58px;
+  display:flex;
+  font-family:'PingFangTC-Regular', 'PingFang TC', sans-serif;
+  font-weight:400;
+  font-style:normal;
+  text-align:left;
+}
+#u1920 .text {
+  position:absolute;
+  align-self:center;
+  padding:2px 5px 2px 5px;
+  box-sizing:border-box;
+  width:100%;
+}
+#u1920_text {
+  border-width:0px;
+  word-wrap:break-word;
+  text-transform:none;
+}
+#u1921_img {
+  border-width:0px;
+  position:absolute;
+  left:0px;
+  top:0px;
+  width:196px;
+  height:58px;
+}
+#u1921 {
+  border-width:0px;
+  position:absolute;
+  left:142px;
+  top:142px;
+  width:196px;
+  height:58px;
+  display:flex;
+  font-family:'PingFangTC-Regular', 'PingFang TC', sans-serif;
+  font-weight:400;
+  font-style:normal;
+  text-align:left;
+}
+#u1921 .text {
+  position:absolute;
+  align-self:center;
+  padding:2px 5px 2px 5px;
+  box-sizing:border-box;
+  width:100%;
+}
+#u1921_text {
+  border-width:0px;
+  word-wrap:break-word;
+  text-transform:none;
+}
+#u1922_img {
+  border-width:0px;
+  position:absolute;
+  left:0px;
+  top:0px;
+  width:533px;
+  height:58px;
+}
+#u1922 {
+  border-width:0px;
+  position:absolute;
+  left:338px;
+  top:142px;
+  width:533px;
+  height:58px;
+  display:flex;
+  font-family:'PingFangTC-Regular', 'PingFang TC', sans-serif;
+  font-weight:400;
+  font-style:normal;
+  text-align:left;
+}
+#u1922 .text {
+  position:absolute;
+  align-self:center;
+  padding:2px 5px 2px 5px;
+  box-sizing:border-box;
+  width:100%;
+}
+#u1922_text {
+  border-width:0px;
+  word-wrap:break-word;
+  text-transform:none;
+}
+#u1923_img {
+  border-width:0px;
+  position:absolute;
+  left:0px;
+  top:0px;
+  width:142px;
+  height:70px;
+}
+#u1923 {
+  border-width:0px;
+  position:absolute;
+  left:0px;
+  top:200px;
+  width:142px;
+  height:70px;
+  display:flex;
+  font-family:'PingFangTC-Regular', 'PingFang TC', sans-serif;
+  font-weight:400;
+  font-style:normal;
+  text-align:left;
+}
+#u1923 .text {
+  position:absolute;
+  align-self:center;
+  padding:2px 5px 2px 5px;
+  box-sizing:border-box;
+  width:100%;
+}
+#u1923_text {
+  border-width:0px;
+  word-wrap:break-word;
+  text-transform:none;
+}
+#u1924_img {
+  border-width:0px;
+  position:absolute;
+  left:0px;
+  top:0px;
+  width:196px;
+  height:70px;
+}
+#u1924 {
+  border-width:0px;
+  position:absolute;
+  left:142px;
+  top:200px;
+  width:196px;
+  height:70px;
+  display:flex;
+  font-family:'PingFangTC-Regular', 'PingFang TC', sans-serif;
+  font-weight:400;
+  font-style:normal;
+  text-align:left;
+}
+#u1924 .text {
+  position:absolute;
+  align-self:center;
+  padding:2px 5px 2px 5px;
+  box-sizing:border-box;
+  width:100%;
+}
+#u1924_text {
+  border-width:0px;
+  word-wrap:break-word;
+  text-transform:none;
+}
+#u1925_img {
+  border-width:0px;
+  position:absolute;
+  left:0px;
+  top:0px;
+  width:533px;
+  height:70px;
+}
+#u1925 {
+  border-width:0px;
+  position:absolute;
+  left:338px;
+  top:200px;
+  width:533px;
+  height:70px;
+  display:flex;
+  text-align:left;
+}
+#u1925 .text {
+  position:absolute;
+  align-self:center;
+  padding:2px 5px 2px 5px;
+  box-sizing:border-box;
+  width:100%;
+}
+#u1925_text {
+  border-width:0px;
+  word-wrap:break-word;
+  text-transform:none;
+}
+#u1926 {
   border-width:0px;
   position:absolute;
   left:0px;
@@ -472,7 +472,7 @@
   width:0px;
   height:0px;
 }
-#u1920_img {
+#u1927_img {
   border-width:0px;
   position:absolute;
   left:0px;
@@ -480,7 +480,7 @@
   width:390px;
   height:285px;
 }
-#u1920 {
+#u1927 {
   border-width:0px;
   position:absolute;
   left:59px;
@@ -489,14 +489,14 @@
   height:275px;
   display:flex;
 }
-#u1920 .text {
+#u1927 .text {
   position:absolute;
   align-self:center;
   padding:2px 2px 2px 2px;
   box-sizing:border-box;
   width:100%;
 }
-#u1920_text {
+#u1927_text {
   border-width:0px;
   word-wrap:break-word;
   text-transform:none;
