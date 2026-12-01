@@ -86,7 +86,7 @@ main{flex:1;min-height:0;overflow:auto;position:relative}
 .phchips{display:flex;flex-wrap:wrap;gap:6px}
 .phchips .phc{border:0;font-size:12.5px;padding:5px 12px;border-radius:6px;cursor:pointer;opacity:.45}
 .phchips .phc:hover{opacity:.8}.phchips .phc.on{opacity:1;box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--role)}
-.noname{color:var(--faint);font-weight:400}.tx.noname{font-style:italic}
+.noname{color:var(--faint);font-weight:400}.tx.noname{flex:1;align-self:stretch} /* 空白名稱仍佔滿整欄，方便點兩下輸入 */
 .gname input.inl{flex:1;min-width:0;font-size:12.5px;padding:2px 6px;height:22px}
 .rtag{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;background:var(--role-soft);color:var(--role);font-weight:600;white-space:nowrap}
 /* ---------- gantt ---------- */
@@ -149,6 +149,7 @@ body.dnd-on .gr:hover .gl{background:inherit}
 .bar em{position:absolute;left:4px;top:0;font-style:normal;color:#fff;font-size:11px;line-height:16px;pointer-events:none}
 .bar.s-overdue{box-shadow:0 0 0 2px var(--overdue)}
 .bar.s-blocked{box-shadow:0 0 0 2px var(--blocked);background-image:repeating-linear-gradient(-45deg,rgba(0,0,0,.25) 0 3px,transparent 3px 7px)}
+.bar.holwork{outline:2px dashed color-mix(in srgb,var(--role) 55%,transparent);outline-offset:1px}
 .bar.tent{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.45) 0 4px,transparent 4px 8px);border:1px dashed rgba(0,0,0,.25)}
 .bar .bl{position:absolute;left:calc(100% + 6px);top:0;line-height:16px;white-space:nowrap;font-size:11.5px;color:var(--muted);pointer-events:none}
 .bar .om{position:absolute;top:0;bottom:0;background:var(--off);opacity:.82;pointer-events:none}
@@ -423,6 +424,8 @@ function addWorkdays(s,count){ // returns end date so that [s..end] has `count` 
   let n=s;while(isOff(n))n++;let c=1;while(c<count){n++;if(!isOff(n))c++}return n;
 }
 function nextWorkday(n){n++;while(isOff(n))n++;return n}
+const allOff=(a,b)=>{for(let n=a;n<=b;n++)if(!isOff(n))return false;return true};
+function segWd(a,b){if(a==null||b==null||b<a)return 0;const w=workdays(a,b);return w||(b-a+1)}
 /* 執行區段：任務可有多段不連續日期。t.segs=[["YYYY-MM-DD","YYYY-MM-DD"],...]（只有一段時省略，使用 start/end） */
 function taskSegs(t){
   if(Array.isArray(t.segs)&&t.segs.length)return t.segs.map(([a,b])=>[toNum(a),toNum(b)]).filter(([a,b])=>a!=null&&b!=null);
@@ -430,12 +433,15 @@ function taskSegs(t){
 }
 function setSegs(t,segs){
   segs=segs.filter(x=>x&&x[0]!=null&&x[1]!=null).map(([a,b])=>a<=b?[a,b]:[b,a]).sort((x,y)=>x[0]-y[0]);
-  const out=[];for(const sg of segs){const l=out[out.length-1];if(l&&sg[0]<=l[1]+1)l[1]=Math.max(l[1],sg[1]);else out.push([...sg])}
+  // 重疊的區段合併；緊鄰的區段也合併，但「假日執行」的區段（整段都是假日）保持獨立，不然假日會被當成一般週末略過
+  const out=[];for(const sg of segs){const l=out[out.length-1];
+    const touch=l&&(sg[0]<=l[1]||(sg[0]===l[1]+1&&!allOff(l[0],l[1])&&!allOff(sg[0],sg[1])));
+    if(touch)l[1]=Math.max(l[1],sg[1]);else out.push([...sg])}
   if(!out.length){t.start='';t.end='';delete t.segs;return}
   t.start=toStr(out[0][0]);t.end=toStr(out[out.length-1][1]);
   if(out.length>1)t.segs=out.map(([a,b])=>[toStr(a),toStr(b)]);else delete t.segs;
 }
-const taskWd=t=>taskSegs(t).reduce((c,[a,b])=>c+workdays(a,b),0);
+const taskWd=t=>taskSegs(t).reduce((c,[a,b])=>c+segWd(a,b),0);
 const segText=t=>taskSegs(t).map(([a,b])=>a===b?md(a):`${md(a)}–${md(b)}`).join('、');
 
 function dstat(t){
@@ -467,7 +473,7 @@ function depConflict(t){const d=depOf(t);if(!d||!d.end||!t.start)return false;re
 // 任務名稱 = 自行輸入的內容說明；跟階段同名（如「Programming」「SIT」）視為未填，階段由色塊標籤表示
 function isPhaseName(name,ph){const n=String(name||'').trim().toLowerCase(),x=PH[ph];return !!(n&&x&&(n===x.label.toLowerCase()||n===x.short.toLowerCase()))}
 const tName=t=>t?(t.name||PH[t.phase]?.short||''):'';           // 沒有標籤可看的地方（總覽、提示）用
-const tNameHtml=t=>t.name?esc(tName(t)):'<span class="noname">（未填內容）</span>'; // 旁邊已有色塊標籤的地方用
+const tNameHtml=t=>t.name?esc(tName(t)):''; // 旁邊已有色塊標籤的地方用；沒填內容就留白，不顯示提示文字
 function normNames(){let c=0;for(const p of S.projects)for(const t of p.tasks)if(isPhaseName(t.name,t.phase)){t.name='';c++}return c}
 function taskLabel(t){const f=featById(t.featureId);return (f?f.name+' › ':'')+tName(t)}
 
@@ -863,12 +869,12 @@ function renderGantt(){
           const cls=`bar r-${r} s-${d}${t.tentative?' tent':''}`;
           if(segs.length>1)bar+=`<div class="segline r-${r}" style="left:${x(segs[0][1]+1)}px;width:${(segs[segs.length-1][0]-segs[0][1]-1)*dw}px"></div>`;
           segs.forEach(([a,b],i)=>{
-            let om='';if(UI.zoom!=='month')for(let n=a;n<=b;n++)if(isOff(n))om+=`<i class="om${holidays().has(n)?' hol':''}" style="left:${(n-a)*dw}px;width:${dw}px"></i>`;
-            bar+=`<div class="${cls}" data-id="${t.id}" data-si="${i}" style="left:${x(a)}px;width:${(b-a+1)*dw}px">${segs.length===1?`<span class="pg" style="width:${t.progress||0}%"></span>`:''}${om}${d==='done'&&i===0?'<em>✓</em>':''}${i===segs.length-1?`<span class="bl">${esc(tName(t))}${t.owner?' · '+esc(t.owner):''}</span>`:''}</div>`;
+            let om='';const hw=allOff(a,b);if(UI.zoom!=='month'&&!hw)for(let n=a;n<=b;n++)if(isOff(n))om+=`<i class="om${holidays().has(n)?' hol':''}" style="left:${(n-a)*dw}px;width:${dw}px"></i>`;
+            bar+=`<div class="${cls}${hw?' holwork':''}" data-id="${t.id}" data-si="${i}" style="left:${x(a)}px;width:${(b-a+1)*dw}px">${segs.length===1?`<span class="pg" style="width:${t.progress||0}%"></span>`:''}${om}${d==='done'&&i===0?'<em>✓</em>':''}${i===segs.length-1?`<span class="bl">${esc(tName(t))}${t.owner?' · '+esc(t.owner):''}</span>`:''}</div>`;
           });
         }
         if(UI.baseline&&p.baselineAt&&t.bStart&&t.bEnd){const bs=toNum(t.bStart),be=toNum(t.bEnd);bar=`<div class="base" style="left:${x(bs)}px;width:${(be-bs+1)*dw}px" title="基準：${mdS(t.bStart)}–${mdS(t.bEnd)}"></div>`+bar}
-        rows+=`<div class="gr task" data-kind="task" data-id="${t.id}" data-mid="${m.id}" data-fid="${f.id}"><div class="gl"><span class="grip" draggable="true" data-grip="task" data-id="${t.id}" title="拖曳調整任務順序（可拖到其他功能）">⠿</span><div class="gname" data-open-task="${t.id}"><span class="rtag r-${r}">${PH[t.phase]?.short||t.phase}</span>${t.name?`<span class="tx" title="${esc(tName(t))}（點兩下可修改）">${esc(tName(t))}</span>`:'<span class="tx noname" title="點兩下輸入這個任務的內容">點兩下輸入內容</span>'}${segs.length>1?`<span class="segtag" title="${esc(segText(t))}">${segs.length}段</span>`:''}${warn}</div>${leftCols(esc(t.owner||ROLES[r].label),s!=null?md(s):'—',e!=null?md(e):'—',segs.length?taskWd(t):'')}</div>
+        rows+=`<div class="gr task" data-kind="task" data-id="${t.id}" data-mid="${m.id}" data-fid="${f.id}"><div class="gl"><span class="grip" draggable="true" data-grip="task" data-id="${t.id}" title="拖曳調整任務順序（可拖到其他功能）">⠿</span><div class="gname" data-open-task="${t.id}"><span class="rtag r-${r}">${PH[t.phase]?.short||t.phase}</span>${t.name?`<span class="tx" title="${esc(tName(t))}（點兩下可修改）">${esc(tName(t))}</span>`:'<span class="tx noname" title="點兩下輸入這個任務的內容"></span>'}${segs.length>1?`<span class="segtag" title="${esc(segText(t))}">${segs.length}段</span>`:''}${warn}</div>${leftCols(esc(t.owner||ROLES[r].label),s!=null?md(s):'—',e!=null?md(e):'—',segs.length?taskWd(t):'')}</div>
           <div class="gt${s==null?' empty':''}" data-tid="${t.id}" style="width:${W}px">${bar}</div></div>`;
       }
     }
@@ -978,7 +984,7 @@ window.addEventListener('pointermove',e=>{
   if(dd!==0)drag.moved=true;
   drag.s=s;drag.e=en;
   drag.bar.style.left=(s-drag.rs)*drag.dw+'px';drag.bar.style.width=(en-s+1)*drag.dw+'px';
-  showTip(e,`<b>${md(s)} – ${md(en)}</b>（${WD[dowOf(s)]}–${WD[dowOf(en)]}）<br>${workdays(s,en)} 個工作天`);
+  showTip(e,`<b>${md(s)} – ${md(en)}</b>（${WD[dowOf(s)]}–${WD[dowOf(en)]}）<br>${allOff(s,en)?`假日執行 ${en-s+1} 天`:`${workdays(s,en)} 個工作天`}`);
 });
 window.addEventListener('pointerup',()=>{
   if(!drag)return;const d=drag;drag=null;hideTip();d.bar.classList.remove('dragging');
@@ -992,7 +998,7 @@ window.addEventListener('pointerup',()=>{
 });
 function barTip(t){
   if(!t)return '';const d=dstat(t);const n=taskSegs(t).length;
-  let h=`<b>${esc(taskLabel(t))}</b><br>${ROLES[roleOf(t)].label}${t.owner?'・'+esc(t.owner):''}　${DSTAT[d]}${t.tentative?'（暫定）':''}<br>${segText(t)}　${taskWd(t)} 工作天${n>1?`（${n} 段）`:''}`;
+  let h=`<b>${esc(taskLabel(t))}</b><br>${ROLES[roleOf(t)].label}${t.owner?'・'+esc(t.owner):''}　${DSTAT[d]}${t.tentative?'（暫定）':''}<br>${segText(t)}　${taskWd(t)} 工作天${n>1?`（${n} 段）`:''}${taskSegs(t).some(([a,b])=>allOff(a,b))?'<br>含假日執行（虛線框）':''}`;
   if(t.bEnd&&t.bEnd!==t.end){const sl=toNum(t.end)-toNum(t.bEnd);h+=`<br>較基準 ${sl>0?'延後':'提前'} ${Math.abs(sl)} 天`}
   if(t.note)h+=`<br><span style="opacity:.8">${esc(t.note)}</span>`;
   return h;
@@ -1084,7 +1090,7 @@ function renderLoad(){
     const r=roleOf(t);const who=t.owner||`（未指定${ROLES[r].label}）`;
     if(!groups[r].has(who))groups[r].set(who,weeks.map(()=>({v:0,ts:[]})));
     const arr=groups[r].get(who);
-    weeks.forEach((w,i)=>{let c=0;for(const [s,e] of segs){const a=Math.max(s,w),b=Math.min(e,w+6);if(a<=b)c+=workdays(a,b)}
+    weeks.forEach((w,i)=>{let c=0;for(const [s,e] of segs){const a=Math.max(s,w),b=Math.min(e,w+6);if(a<=b)c+=allOff(s,e)?b-a+1:workdays(a,b)}
       if(c){arr[i].v+=c;arr[i].ts.push(`${taskLabel(t)}（${c}天）`)}});
   }
   const curW=weeks.findIndex(w=>TODAY>=w&&TODAY<w+7);
@@ -1169,15 +1175,18 @@ function openTask(id){
   <div class="df"><button class="danger" data-del-task="${t.id}">刪除</button><button data-dup-task="${t.id}">複製</button><span class="sp"></span><button data-open-feature="${t.featureId}">所屬功能</button><button class="primary" data-save-task="${t.id}">儲存</button></div>`;
   drawer.classList.add('open');
   const f=$('#tf');const segBox=$('#segs');
-  const segTotal=()=>{const n=readSegs().reduce((c,[a,b])=>c+workdays(a,b),0);const k=$$('.segrow',segBox).length;$('#segTotal').textContent=n?`共 ${n} 工作天${k>1?`・${k} 段`:''}`:'';
+  const segTotal=()=>{const sg=readSegs();const n=sg.reduce((c,[a,b])=>c+segWd(a,b),0);const k=$$('.segrow',segBox).length;const hol=sg.some(([a,b])=>allOff(a,b));
+    $('#segTotal').textContent=n?`共 ${n} 工作天${k>1?`・${k} 段`:''}${hol?'（含假日執行）':''}`:'';
     $$('.segdel',segBox).forEach(b=>b.style.visibility=k>1?'visible':'hidden')};
   segBox.addEventListener('change',e=>{const row=e.target.closest('.segrow');if(!row)return;const ss=$('.ss',row),se=$('.se',row),sw=$('.sw',row);
-    if(e.target===ss&&ss.value){if(+sw.value>0)se.value=toStr(addWorkdays(toNum(ss.value),+sw.value));else if(!se.value)se.value=ss.value}
+    if(e.target===ss&&ss.value){const a=toNum(ss.value);
+      if(isOff(a)){if(!se.value||se.value<ss.value||!(+sw.value>1))se.value=ss.value}
+      else if(+sw.value>0)se.value=toStr(addWorkdays(a,+sw.value));else if(!se.value)se.value=ss.value}
     if(ss.value&&se.value&&se.value<ss.value)se.value=ss.value;
-    if(e.target!==sw&&ss.value&&se.value)sw.value=workdays(toNum(ss.value),toNum(se.value));
+    if(e.target!==sw&&ss.value&&se.value)sw.value=segWd(toNum(ss.value),toNum(se.value));
     segTotal()});
   segBox.addEventListener('input',e=>{if(!e.target.classList.contains('sw'))return;const row=e.target.closest('.segrow');const ss=$('.ss',row);
-    if(ss.value&&+e.target.value>0)$('.se',row).value=toStr(addWorkdays(toNum(ss.value),+e.target.value));segTotal()});
+    if(ss.value&&+e.target.value>0){const a=toNum(ss.value),k=+e.target.value;$('.se',row).value=toStr(isOff(a)&&k===1?a:addWorkdays(a,k))}segTotal()});
   segBox.addEventListener('click',e=>{const b=e.target.closest('.segdel');if(!b)return;b.closest('.segrow').remove();segTotal()});
   $('#addSeg').onclick=()=>{const segs=readSegs();const last=segs.length?segs[segs.length-1][1]:null;
     const st=last!=null?nextWorkday(last):null;segBox.insertAdjacentHTML('beforeend',segRow(st,st));segTotal();$$('.ss',segBox).pop().focus()};
@@ -1187,12 +1196,12 @@ function openTask(id){
   const fx=drawer.querySelector('[data-fixdep]');
   if(fx)fx.onclick=()=>{const d=depOf(t);const segs=readSegs();if(!segs.length)return;const delta=nextWorkday(toNum(d.end))-segs[0][0];
     $$('.segrow',segBox).forEach(r=>{const ss=$('.ss',r),se=$('.se',r);if(ss.value)ss.value=toStr(toNum(ss.value)+delta);if(se.value)se.value=toStr(toNum(se.value)+delta);
-      if(ss.value&&se.value)$('.sw',r).value=workdays(toNum(ss.value),toNum(se.value))});
+      if(ss.value&&se.value)$('.sw',r).value=segWd(toNum(ss.value),toNum(se.value))});
     segTotal();fx.parentElement.textContent='已整體順延，記得按「儲存」'};
   setTimeout(()=>f.name.focus({preventScroll:true}),50);
 }
 function segRow(a,b){
-  return `<div class="segrow"><input type="date" class="ss" value="${a!=null?toStr(a):''}"><span class="hint">→</span><input type="date" class="se" value="${b!=null?toStr(b):''}"><input type="number" class="sw" min="1" value="${a!=null&&b!=null?workdays(a,b):''}"><button type="button" class="ghost segdel" title="刪除此區段">✕</button></div>`;
+  return `<div class="segrow"><input type="date" class="ss" value="${a!=null?toStr(a):''}"><span class="hint">→</span><input type="date" class="se" value="${b!=null?toStr(b):''}"><input type="number" class="sw" min="1" value="${a!=null&&b!=null?segWd(a,b):''}"><button type="button" class="ghost segdel" title="刪除此區段">✕</button></div>`;
 }
 function readSegs(){ // 讀取編輯器中的日期區段（只有開始日時視為單日）
   return $$('#segs .segrow').map(r=>{const a=toNum($('.ss',r).value),b=toNum($('.se',r).value)??a;return [a,b]}).filter(([a,b])=>a!=null&&b!=null).map(([a,b])=>a<=b?[a,b]:[b,a]).sort((x,y)=>x[0]-y[0]);
@@ -1493,7 +1502,7 @@ function exportGantt(){
   const p=P();const sp=span(p.tasks)||[TODAY,TODAY+30];const s=sp[0],e=sp[1];
   const days=[];for(let n=s;n<=e;n++)days.push(n);
   const rows=[['','功能規格書及開發','開始時間','結束時間',...days.map(md)],['','','','',...days.map(n=>holidays().has(n)?'假':WD[dowOf(n)])]];
-  const line=(a,b,t)=>{const sg=t?taskSegs(t):[];return [a,b,sg.length?ymd(sg[0][0]):'',sg.length?ymd(sg[sg.length-1][1]):'',...days.map(n=>sg.some(([x,y])=>n>=x&&n<=y)&&!isOff(n)?'■':'')]};
+  const line=(a,b,t)=>{const sg=t?taskSegs(t):[];return [a,b,sg.length?ymd(sg[0][0]):'',sg.length?ymd(sg[sg.length-1][1]):'',...days.map(n=>sg.some(([x,y])=>n>=x&&n<=y&&(!isOff(n)||allOff(x,y)))?'■':'')]};
   for(const m of p.modules){let first=true;
     for(const f of featsOf(m.id)){const ts=tasksOf(f.id);
       rows.push(line(first?modLabel(m):'','規格文件'));first=false;
